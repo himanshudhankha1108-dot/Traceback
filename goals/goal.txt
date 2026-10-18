@@ -1,0 +1,12 @@
+
+Milestone	Feature	Why It Matters for Resume
+4. Notifications	When a found item matches a lost item, auto-generate an in-app notification for the reporter	Shows Observer Pattern — a real design pattern
+5. Claims & Verification	User submits a claim → pending → verified → recovered lifecycle	Shows State Machine — real-world workflow
+6. File Persistence	Save all items, claims, notifications to .txt or .csv files. Load them on startup	Shows File I/O — data survives after closing the app
+7. Analytics Dashboard	Total reports, recovery rate %, top categories, monthly trends	Shows you can process data and extract insights
+🟡 Bonus Features (Extra Impressive)
+Feature	Resume Impact
+Duplicate detection (flag similar reports)	Shows algorithmic thinking
+Admin vs Student login (basic role system)	Shows access control
+Recovery audit trail (who claimed, when verified, when collected)	Shows logging & accountability
+Unit tests (even 5–10 basic tests)	Shows professional practice

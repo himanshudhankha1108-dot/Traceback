@@ -1,0 +1,3 @@
+type,id,name,category,color,description,location,reportDate,status,extraField,reporterId,imagePath
+LOST,L010,Umbrella,Bottles & Accessories,Black,Black coloured and its normally bigger than general umbrellas and is having golden coloured handle but not full golden and round handle to hold,Academic Block ,2026-10-17,Active,2026-10-17,25/CS/161,/uploads/7495d6bd_Unknown-2.jpg
+FOUND,F003,ummbbrella,Keys & Other,black,ummbrella. black colour silver handle and having a dent,in academic block,2026-10-17,Recovered,Main Reception Desk,25/cs/1612,

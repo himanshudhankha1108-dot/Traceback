@@ -1,0 +1,22 @@
+# Virtual Environment & Python cache
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Compiled C++ Executables & Object files
+traceback
+traceback_api
+main
+main2
+*.o
+*.out
+
+# macOS Debug symbols & system files
+*.dSYM/
+.DS_Store
+.vscode/
+
+# Temp uploads
+uploads/*
+!uploads/.gitkeep
