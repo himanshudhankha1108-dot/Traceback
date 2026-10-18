@@ -16,7 +16,7 @@
 
 #include <string>
 #include <utility>
-
+#include <random>
 namespace ClaimStatus {
     constexpr const char* PENDING   = "Pending";
     constexpr const char* VERIFIED  = "Verified";
@@ -37,9 +37,11 @@ class Claim {
     std::string handoverToken_;     // Secure OTP (e.g. TB-849120) for collection
 
     // Generates a 6-digit secure handover token
-    static std::string generateToken() {
-        int r = 100000 + (std::rand() % 900000);
-        return "TB-" + std::to_string(r);
+        static std::string generateToken() {
+        static std::random_device rd;
+        static std::mt19937 gen(rd());
+        std::uniform_int_distribution<int> dis(100000, 999999);
+        return "TB-" + std::to_string(dis(gen));
     }
 
 public:
