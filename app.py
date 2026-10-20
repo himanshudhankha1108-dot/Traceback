@@ -150,6 +150,10 @@ def track_claim(claim_id: str):
 def get_all_claims():
     return run_cpp_engine("get_claims", {})
 
+@app.get("/api/items")
+def get_all_items():
+    return run_cpp_engine("get_items", {})
+
 class VerifyClaimModel(BaseModel):
     claimId: str
 
