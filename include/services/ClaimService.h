@@ -46,6 +46,17 @@ public:
         return false;
     }
 
+    bool hasClaimantActiveClaim(const string& itemId, const string& claimantId) const {
+        for (const auto& c : claims_) {
+            if (c.getItemId() == itemId &&
+                c.getClaimantId() == claimantId &&
+                (c.getStatus() == ClaimStatus::PENDING ||
+                 c.getStatus() == ClaimStatus::VERIFIED))
+                return true;
+        }
+        return false;
+    }
+
     Claim* findById(const string& claimId) {
         for (auto& c : claims_)
             if (c.getId() == claimId) return &c;

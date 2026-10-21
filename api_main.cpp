@@ -148,6 +148,8 @@ int main(int argc, char* argv[]) {
                             {"category", matched->getCategory()},
                             {"color", matched->getColor()},
                             {"location", matched->getLocation()},
+                            {"status", matched->getStatus()},
+                            {"type", matched->getType()},
                             {"score", m.score},
                             {"reasons", m.reasons}
                         });
@@ -157,17 +159,41 @@ int main(int argc, char* argv[]) {
             response = {{"status", "success"}, {"data", arr}};
         }
                 else if (action == "submit_claim") {
-            string claimId = claimService.submitClaim(
-                payload.value("itemId", ""),
-                payload.value("name", ""),
-                payload.value("contact", ""),
-                payload.value("proof", ""),
-                payload.value("claimDate", "2026-10-17"),
-                payload.value("claimantId", "anonymous"),
-                payload.value("proofImagePath", "")
-            );
-            FileManager::saveClaims(claimService);
-            response = {{"status", "success"}, {"claimId", claimId}};
+            string itemId = payload.value("itemId", "");
+            string claimantId = payload.value("claimantId", "anonymous");
+
+            const Item* itm = system.findById(itemId);
+            if (!itm) {
+                response = {{"status", "error"}, {"message", "Target item does not exist."}};
+            } else if (itm->getStatus() == ItemStatus::RECOVERED) {
+                response = {{"status", "error"}, {"message", "This item has already been recovered and handed over to its owner."}};
+            } else if (claimService.hasClaimantActiveClaim(itemId, claimantId)) {
+                response = {{"status", "error"}, {"message", "You already have an active pending claim for this item with Roll No '" + claimantId + "'."}};
+            } else {
+                string claimId = claimService.submitClaim(
+                    itemId,
+                    payload.value("name", ""),
+                    payload.value("contact", ""),
+                    payload.value("proof", ""),
+                    payload.value("claimDate", "2026-10-17"),
+                    claimantId,
+                    payload.value("proofImagePath", "")
+                );
+                FileManager::saveClaims(claimService);
+                FileManager::saveCounters(system, notifService, claimService);
+                response = {{"status", "success"}, {"claimId", claimId}};
+            }
+        }
+        else if (action == "reject_claim") {
+            string claimId = payload.value("claimId", "");
+            Claim* c = claimService.findById(claimId);
+            if (c && c->getStatus() == ClaimStatus::PENDING) {
+                c->reject();
+                FileManager::saveClaims(claimService);
+                response = {{"status", "success"}, {"claimId", claimId}};
+            } else {
+                response = {{"status", "error"}, {"message", "Invalid or non-pending claim"}};
+            }
         }
         else if (action == "get_claims") {
             json arr = json::array();
@@ -259,6 +285,16 @@ int main(int argc, char* argv[]) {
                 };
             } else {
                 response = {{"status", "error"}, {"message", "Invalid OTP or Claim not in verified state"}};
+            }
+        }
+        else if (action == "resolve_item") {
+            string itemId = payload.value("itemId", "");
+            bool ok = system.updateItemStatus(itemId, ItemStatus::RECOVERED);
+            if (ok) {
+                FileManager::saveAll(system, notifService, claimService);
+                response = {{"status", "success"}, {"message", "Item marked as Recovered"}, {"itemId", itemId}};
+            } else {
+                response = {{"status", "error"}, {"message", "Item not found or could not update status"}};
             }
         }
     } catch (const exception& e) {

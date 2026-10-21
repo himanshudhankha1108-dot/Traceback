@@ -299,7 +299,7 @@ public:
         vector<MatchResult> results;
         for (const Item* candidate : candidates) {
             if (candidate->getId() == query.getId()) continue;
-            if (candidate->getStatus() != ItemStatus::ACTIVE) continue;
+            if (candidate->getStatus() == ItemStatus::ARCHIVED) continue;
             MatchResult r = strategy_->score(query, *candidate);
             if (r.score >= WeightedMatchingStrategy::REVIEW_THRESHOLD)
                 results.push_back(r);

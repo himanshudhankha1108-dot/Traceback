@@ -1,3 +1,3 @@
 type,id,name,category,color,description,location,reportDate,status,extraField,reporterId,imagePath
-LOST,L010,Umbrella,Bottles & Accessories,Black,Black coloured and its normally bigger than general umbrellas and is having golden coloured handle but not full golden and round handle to hold,Academic Block ,2026-10-17,Active,2026-10-17,25/CS/161,/uploads/7495d6bd_Unknown-2.jpg
-FOUND,F003,ummbbrella,Keys & Other,black,ummbrella. black colour silver handle and having a dent,in academic block,2026-10-17,Recovered,Main Reception Desk,25/cs/1612,
+FOUND,F001,Earbuds,Electronics,blue,Found on the bench of OAT ,oat,2026-10-18,Recovered,academic block guard desk,25/CS/161,
+LOST,L001,airpods,Electronics,BLUE,Lost near OAT it has dent mark on the bottom and a scratch on one of the earpods,OAT,2026-10-18,Recovered,2026-10-21,25/xy/154,/uploads/ea40987f_-473Wx593H-4943940640-multi-MODEL.jpg.avif

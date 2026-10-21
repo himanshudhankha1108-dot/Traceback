@@ -4,13 +4,15 @@ import subprocess
 import json
 import os
 import shutil
-from fastapi import FastAPI, HTTPException, UploadFile, File, Form, Request
+from fastapi import FastAPI, HTTPException, UploadFile, File, Form, Request, Header
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from typing import Optional
 
 app = FastAPI(title="TraceBack Smart Campus API")
+
+GUARD_SECRET_TOKEN = "TB-SEC-SESSION-7788"
 
 # Enable CORS
 app.add_middleware(
@@ -154,19 +156,60 @@ def get_all_claims():
 def get_all_items():
     return run_cpp_engine("get_items", {})
 
+class GuardLoginModel(BaseModel):
+    badgeId: str
+    pin: str
+
+@app.post("/api/guard/login")
+def guard_login(req: GuardLoginModel):
+    badge = req.badgeId.strip().upper()
+    pin = req.pin.strip()
+    if (badge in ["DTU-SEC-101", "GUARD", "ADMIN"]) and (pin in ["7788", "2026"]):
+        return {
+            "status": "success",
+            "token": GUARD_SECRET_TOKEN,
+            "badgeId": "DTU-SEC-101",
+            "officer": "Head Security Officer",
+            "station": "Central Library Custody Locker"
+        }
+    return {
+        "status": "error",
+        "message": "Invalid Security Badge ID or PIN. Access Denied."
+    }
+
 class VerifyClaimModel(BaseModel):
     claimId: str
 
 @app.post("/api/admin/verify-claim")
-def verify_claim(req: VerifyClaimModel):
+def verify_claim(req: VerifyClaimModel, x_guard_token: Optional[str] = Header(None)):
+    if x_guard_token != GUARD_SECRET_TOKEN:
+        raise HTTPException(status_code=401, detail="Unauthorized: Guard Desk Authentication Required")
     return run_cpp_engine("verify_claim", {"claimId": req.claimId})
+
+class RejectClaimModel(BaseModel):
+    claimId: str
+
+@app.post("/api/admin/reject-claim")
+def reject_claim(req: RejectClaimModel, x_guard_token: Optional[str] = Header(None)):
+    if x_guard_token != GUARD_SECRET_TOKEN:
+        raise HTTPException(status_code=401, detail="Unauthorized: Guard Desk Authentication Required")
+    return run_cpp_engine("reject_claim", {"claimId": req.claimId})
 
 class HandoverModel(BaseModel):
     otp: str
 
 @app.post("/api/admin/handover")
-def handover_item(req: HandoverModel):
+def handover_item(req: HandoverModel, x_guard_token: Optional[str] = Header(None)):
+    if x_guard_token != GUARD_SECRET_TOKEN:
+        raise HTTPException(status_code=401, detail="Unauthorized: Guard Desk Authentication Required")
     return run_cpp_engine("handover_otp", {"otp": req.otp})
+
+class ResolveItemModel(BaseModel):
+    itemId: str
+
+@app.post("/api/items/resolve")
+def resolve_item(req: ResolveItemModel):
+    return run_cpp_engine("resolve_item", {"itemId": req.itemId})
 
 # Serve the static frontend (Your index.html!)
 app.mount("/", StaticFiles(directory="static", html=True), name="static")
