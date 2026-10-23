@@ -1,0 +1,3 @@
+id,itemId,claimantName,claimantContact,proofDescription,claimDate,status,claimantId,proofImagePath,handoverToken
+C001,F001,Himanshu,123456789,has dent on bottom of it ,2026-10-18,Completed,25/cs/9999,,TB-262912
+C002,F002,Himanshu,198765432,has dent and black golden handle ,2026-10-18,Completed,2025/cs/161,,TB-978820

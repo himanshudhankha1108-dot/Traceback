@@ -114,8 +114,7 @@ public:
         return false;
     }
 
-    // ---- DELETE ITEM FEATURE ----
-    // Finds item by ID and permanently removes it from the vector
+    
         bool deleteItem(const string& id) {
         auto it = find_if(items_.begin(), items_.end(),
                           [&id](const auto& item) {
@@ -127,8 +126,7 @@ public:
         }
         return false;
     }
-        // ---- 6-MONTH TTL AUTO-EXPIRY ENGINE ----
-    // Automatically archives active items older than ttlDays (default 180 days = 6 months)
+        
     int autoArchiveExpired(const string& currentDate, int ttlDays = 180) {
         if (!Utils::isValidDate(currentDate)) return 0;
         int curDays = stoi(currentDate.substr(0,4))*365 + stoi(currentDate.substr(5,2))*30 + stoi(currentDate.substr(8,2));
@@ -154,7 +152,7 @@ public:
     int    lostCount()   const { return lostCounter_; }
     int    foundCount()  const { return foundCounter_; }
 
-    // ---- Persistence support (Milestone 6) ----
+    
     void loadItem(unique_ptr<Item> item) {
         items_.push_back(std::move(item));
     }

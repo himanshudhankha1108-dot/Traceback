@@ -1,0 +1,5 @@
+type,id,name,category,color,description,location,reportDate,status,extraField,reporterId,imagePath
+LOST,L001,Earbuds,Electronics,Blue,Boat earbuds lost near OAT . It also has small black scratch on left earbud and  also bear a sticker at back of the earbuds case.,OAT,2026-10-18,Recovered,2026-10-17,2025/CO/000,/uploads/569d499c_-473Wx593H-4943940640-multi-MODEL.jpg.avif
+FOUND,F001,Boat Airdopes,Electronics,Blue,blue boat airdopes found near Amul lane stairs and was submitted to guards of Pragya bhawan . ,Amul lane,2026-10-18,Recovered,PB Guard Desk,2k24/CO/000,
+LOST,L002,Umbrella,Other,Black,Golden black handle and bigger than general umbrella,Academic Block,2026-10-18,Active,2026-10-14,25/CS/161,/uploads/10e9cee7_Unknown-2.jpg
+FOUND,F002,Ummbrela,Other,black,Black colour umbrella found near oat and sumitted to Pb huards,OAT,2026-10-18,Active,PB GUARDS,2K24/CS/0000,

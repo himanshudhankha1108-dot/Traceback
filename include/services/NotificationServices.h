@@ -22,7 +22,7 @@ class NotificationService {
         oss << "N" << setfill('0') << setw(3) << ++counter_;
         return oss.str();
     }
-
+    
     string pairKey(const string& a, const string& b) const {
         return (a < b) ? (a + "-" + b) : (b + "-" + a);
     }

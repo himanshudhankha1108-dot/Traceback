@@ -1,19 +1,9 @@
 #pragma once
-
-// FoundItem.h depends on Item.h
 #include "Item.h"
-
 #include <string>
 #include <iostream>
 
-// ============================================================
-//  DERIVED CLASS: FoundItem
-//
-//  OOP CONCEPTS: Same as LostItem (Inheritance + Overriding)
-//
-//  Extra field: storageLocation_
-//  (ClaimService is use karta hai — Milestone 4 mein)
-// ============================================================
+
 class FoundItem : public Item {
     std::string storageLocation_;
 

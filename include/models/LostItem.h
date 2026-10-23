@@ -1,22 +1,9 @@
 #pragma once
-
-// LostItem.h depends on Item.h — include karna zaroori hai
 #include "Item.h"
-
 #include <string>
 #include <iostream>
 
-// ============================================================
-//  DERIVED CLASS: LostItem
-//
-//  OOP CONCEPTS:
-//  1. INHERITANCE         — Item ke saare fields free mein milte hain
-//  2. FUNCTION OVERRIDING — getType() aur displayTypeSpecificInfo()
-//  3. CONSTRUCTOR CHAINING— Item() ko apni initialiser list mein call karta hai
-//
-//  Extra field: lastSeenDate_
-//  (MatchingEngine is use date scoring ke liye karta hai)
-// ============================================================
+
 class LostItem : public Item {
     std::string lastSeenDate_;
 

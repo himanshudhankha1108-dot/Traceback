@@ -1,9 +1,4 @@
 #pragma once
-
-// ============================================================
-//  Utils.h — General console I/O and validation helpers
-// ============================================================
-
 #include <iostream>
 #include <string>
 #include <cctype>
@@ -113,4 +108,4 @@ namespace Utils {
     inline void printSuccess(const std::string& msg) { std::cout << "\n  [OK]  " << msg << '\n'; }
     inline void printError  (const std::string& msg) { std::cout << "\n  [ERR] " << msg << '\n'; }
 
-} // namespace Utils
+} 

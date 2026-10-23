@@ -1,0 +1,898 @@
+<!-- File: ~/Documents/C++2/Traceback/static/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TraceBack — DTU Smart Campus Lost & Found</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        canvas: '#F8FAFC',
+                        brand: {
+                            50: '#EFF6FF',
+                            100: '#DBEAFE',
+                            500: '#3B82F6',
+                            600: '#2563EB',
+                            700: '#1D4ED8',
+                            900: '#1E293B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #F8FAFC; color: #1E293B; font-family: 'Inter', sans-serif; }
+        .glass-nav { background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(12px); }
+        .card-shadow { box-shadow: 0 4px 20px -2px rgba(30, 41, 59, 0.05), 0 2px 6px -1px rgba(30, 41, 59, 0.03); }
+        .card-hover { transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
+        .card-hover:hover { transform: translateY(-3px); box-shadow: 0 12px 28px -4px rgba(30, 41, 59, 0.1); }
+        .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- ================= TOP NAVIGATION BAR ================= -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('explore')">
+                <div class="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center text-white shadow-sm">
+                    <i data-lucide="compass" class="w-5 h-5 text-blue-400"></i>
+                </div>
+                <div>
+                    <div class="flex items-center space-x-2">
+                        <span class="font-bold text-lg tracking-tight text-slate-900">TraceBack</span>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">DTU Campus</span>
+                    </div>
+                    <p class="text-xs text-slate-500 hidden sm:block">Smart Recovery & Anti-Fraud Handover System</p>
+                </div>
+            </div>
+
+            <!-- Navigation Pills -->
+            <nav class="flex items-center space-x-1 sm:space-x-1.5 bg-slate-100/80 p-1 rounded-xl border border-slate-200/60 overflow-x-auto">
+                <button onclick="switchTab('explore')" id="nav-explore" class="nav-btn flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-white text-slate-900 shadow-sm">
+                    <i data-lucide="layout-grid" class="w-4 h-4 text-blue-600"></i>
+                    <span>Explore Items</span>
+                </button>
+                <button onclick="switchTab('report-lost')" id="nav-report-lost" class="nav-btn flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">
+                    <i data-lucide="megaphone" class="w-4 h-4 text-amber-600"></i>
+                    <span>Report Lost</span>
+                </button>
+                <button onclick="switchTab('report-found')" id="nav-report-found" class="nav-btn flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">
+                    <i data-lucide="gift" class="w-4 h-4 text-emerald-600"></i>
+                    <span>Report Found</span>
+                </button>
+                <button onclick="switchTab('track')" id="nav-track" class="nav-btn flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">
+                    <i data-lucide="key-round" class="w-4 h-4 text-purple-600"></i>
+                    <span>Track Claim</span>
+                </button>
+                <button onclick="switchTab('admin')" id="nav-admin" class="nav-btn flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-slate-700"></i>
+                    <span>Guard Desk</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= MAIN WORKSPACE ================= -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- 1. EXPLORE ITEMS VIEW -->
+        <section id="view-explore" class="tab-view fade-in">
+            <!-- Hero Stats Banner -->
+            <div class="bg-white rounded-2xl p-6 mb-8 border border-slate-200/80 card-shadow flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div class="max-w-xl">
+                    <div class="inline-flex items-center space-x-2 px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold mb-3 border border-blue-100">
+                        <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+                        <span>C++17 Levenshtein & Semantic Matching Engine Active</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Lost something on campus?</h1>
+                    <p class="text-slate-500 text-sm sm:text-base mt-1">Browse reported items across DTU or report a missing belonging to trigger automated fuzzy matching.</p>
+                </div>
+
+                <!-- Live Counters -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+                    <div class="bg-amber-50/70 border border-amber-200/60 rounded-xl p-3.5 text-center min-w-[105px]">
+                        <span class="text-xs font-medium text-amber-800 block">Active Lost</span>
+                        <span id="stat-lost" class="text-2xl font-bold text-amber-600 mt-0.5 block">0</span>
+                    </div>
+                    <div class="bg-emerald-50/70 border border-emerald-200/60 rounded-xl p-3.5 text-center min-w-[105px]">
+                        <span class="text-xs font-medium text-emerald-800 block">Found In Custody</span>
+                        <span id="stat-found" class="text-2xl font-bold text-emerald-600 mt-0.5 block">0</span>
+                    </div>
+                    <div class="bg-blue-50/70 border border-blue-200/60 rounded-xl p-3.5 text-center min-w-[105px]">
+                        <span class="text-xs font-medium text-blue-800 block">Recovered</span>
+                        <span id="stat-recovered" class="text-2xl font-bold text-blue-600 mt-0.5 block">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search & Filters Bar -->
+            <div class="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between mb-6">
+                <!-- Search Input -->
+                <div class="relative flex-1 max-w-md">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="search-input" oninput="renderItems()" placeholder="Search by name, color, location (e.g. 'MacBook', 'Library')..." 
+                        class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-sm">
+                </div>
+
+                <!-- Category Pills -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0" id="category-pills">
+                    <button onclick="setCategoryFilter('ALL')" data-cat="ALL" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition-all">All Categories</button>
+                    <button onclick="setCategoryFilter('Electronics')" data-cat="Electronics" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">Electronics</button>
+                    <button onclick="setCategoryFilter('ID & Wallets')" data-cat="ID & Wallets" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">ID & Wallets</button>
+                    <button onclick="setCategoryFilter('Bottles & Accessories')" data-cat="Bottles & Accessories" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">Accessories</button>
+                    <button onclick="setCategoryFilter('Books & Notes')" data-cat="Books & Notes" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">Books</button>
+                    <button onclick="setCategoryFilter('Keys & Other')" data-cat="Keys & Other" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">Other</button>
+                </div>
+
+                <!-- Type Filter -->
+                <div class="inline-flex bg-slate-200/70 p-1 rounded-xl self-start">
+                    <button onclick="setTypeFilter('ALL')" data-type="ALL" class="type-pill px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition-all">All</button>
+                    <button onclick="setTypeFilter('LOST')" data-type="LOST" class="type-pill px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">Lost Only</button>
+                    <button onclick="setTypeFilter('FOUND')" data-type="FOUND" class="type-pill px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">Found Only</button>
+                </div>
+            </div>
+
+            <!-- Item Cards Grid -->
+            <div id="items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200/80 p-12 text-center my-6">
+                <div class="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto mb-3 text-slate-400">
+                    <i data-lucide="package-search" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-base font-semibold text-slate-800">No matching items found</h3>
+                <p class="text-sm text-slate-500 max-w-sm mx-auto mt-1">Try clearing your search filters or report a new lost or found item using the top navigation bar.</p>
+            </div>
+        </section>
+
+        <!-- 2. REPORT LOST ITEM VIEW -->
+        <section id="view-report-lost" class="tab-view hidden fade-in max-w-3xl mx-auto">
+            <div class="bg-white rounded-2xl border border-slate-200/80 card-shadow overflow-hidden">
+                <div class="bg-gradient-to-r from-amber-500/10 via-orange-500/5 to-transparent p-6 border-b border-slate-100 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">Missing Belonging</span>
+                        <h2 class="text-xl font-bold text-slate-900 mt-1.5">Report a Lost Item</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Our C++ engine will automatically scan for semantic & fuzzy matches across campus.</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100/80 text-amber-700 flex items-center justify-center">
+                        <i data-lucide="megaphone" class="w-6 h-6"></i>
+                    </div>
+                </div>
+
+                <form id="form-lost" onsubmit="submitReport(event, 'LOST')" class="p-6 space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Item Name *</label>
+                            <input type="text" name="name" required placeholder="e.g. Apple MacBook Air M2, Blue Milton Bottle"
+                                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Category *</label>
+                            <select name="category" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500">
+                                <option value="Electronics">Electronics</option>
+                                <option value="ID & Wallets">ID & Wallets</option>
+                                <option value="Bottles & Accessories">Bottles & Accessories</option>
+                                <option value="Books & Notes">Books & Notes</option>
+                                <option value="Keys & Other">Keys & Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Primary Color *</label>
+                            <input type="text" name="color" required placeholder="e.g. Space Grey, Matte Black, Silver"
+                                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Last Seen Location *</label>
+                            <input type="text" name="location" required placeholder="e.g. Central Library 2nd Floor, SPS-12, MicMac Canteen"
+                                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Date Lost *</label>
+                            <input type="date" name="extraDateOrStorage" id="lost-date-input" required
+                                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Your DTU Roll Number / ID *</label>
+                            <input type="text" name="reporterId" required placeholder="e.g. 2K24/CO/185"
+                                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Distinctive Marks / Description *</label>
+                        <textarea name="description" rows="3" required placeholder="Mention stickers, scratches, brand model, or contents inside..."
+                            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"></textarea>
+                    </div>
+
+                    <!-- Image Upload Box with Instant Preview -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Reference Photo (Optional)</label>
+                        <label class="flex flex-col items-center justify-center w-full h-36 border-2 border-slate-200 border-dashed rounded-2xl cursor-pointer bg-slate-50/60 hover:bg-slate-100/60 transition-all relative overflow-hidden">
+                            <div id="preview-box-lost" class="flex flex-col items-center justify-center pt-5 pb-6">
+                                <i data-lucide="image-plus" class="w-7 h-7 text-slate-400 mb-1.5"></i>
+                                <p class="text-xs text-slate-600"><span class="font-semibold text-blue-600">Click to upload photo</span> or drag and drop</p>
+                                <p class="text-[11px] text-slate-400 mt-0.5">PNG, JPG, JPEG ( Helps verify ownership )</p>
+                            </div>
+                            <img id="preview-img-lost" class="hidden absolute inset-0 w-full h-full object-contain bg-slate-900/5 p-2 rounded-2xl" />
+                            <input type="file" name="image" accept="image/*" class="hidden" onchange="previewImage(this, 'preview-img-lost', 'preview-box-lost')">
+                        </label>
+                    </div>
+
+                    <div class="pt-2 flex items-center justify-end space-x-3">
+                        <button type="button" onclick="switchTab('explore')" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all">Cancel</button>
+                        <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white shadow-sm flex items-center space-x-2 transition-all">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+                            <span>Submit Lost Report</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 3. REPORT FOUND ITEM VIEW -->
+        <section id="view-report-found" class="tab-view hidden fade-in max-w-3xl mx-auto">
+            <div class="bg-white rounded-2xl border border-slate-200/80 card-shadow overflow-hidden">
+                <div class="bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent p-6 border-b border-slate-100 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">Campus Samaritan</span>
+                        <h2 class="text-xl font-bold text-slate-900 mt-1.5">Report a Found Item</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Log a found item and specify which Guard Desk / Locker it is deposited at.</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100/80 text-emerald-700 flex items-center justify-center">
+                        <i data-lucide="gift" class="w-6 h-6"></i>
+                    </div>
+                </div>
+
+                <form id="form-found" onsubmit="submitReport(event, 'FOUND')" class="p-6 space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Item Name *</label>
+                            <input type="text" name="name" required placeholder="e.g. Black Leather Wallet, AirPods Pro Case"
+                                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Category *</label>
+                            <select name="category" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600">
+                                <option value="Electronics">Electronics</option>
+                                <option value="ID & Wallets">ID & Wallets</option>
+                                <option value="Bottles & Accessories">Bottles & Accessories</option>
+                                <option value="Books & Notes">Books & Notes</option>
+                                <option value="Keys & Other">Keys & Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Primary Color *</label>
+                            <input type="text" name="color" required placeholder="e.g. White, Navy Blue"
+                                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Where Was It Found? *</label>
+                            <input type="text" name="location" required placeholder="e.g. OAT Stairs, Pragya Bhawan Lab 3"
+                                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-emerald-800 uppercase tracking-wider mb-1.5">Deposited Storage / Locker Location *</label>
+                            <input type="text" name="extraDateOrStorage" required placeholder="e.g. Library Guard Desk - Locker #4B"
+                                class="w-full px-3.5 py-2.5 bg-emerald-50/50 border border-emerald-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 font-medium">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Your Roll Number / Staff ID *</label>
+                            <input type="text" name="reporterId" required placeholder="e.g. 2K24/CO/185"
+                                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Brief Description *</label>
+                        <textarea name="description" rows="3" required placeholder="General condition of item (Keep secret details hidden so true owner can prove ownership)..."
+                            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"></textarea>
+                    </div>
+
+                    <!-- Image Upload Box -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Photo of Found Item (Optional)</label>
+                        <label class="flex flex-col items-center justify-center w-full h-36 border-2 border-slate-200 border-dashed rounded-2xl cursor-pointer bg-slate-50/60 hover:bg-slate-100/60 transition-all relative overflow-hidden">
+                            <div id="preview-box-found" class="flex flex-col items-center justify-center pt-5 pb-6">
+                                <i data-lucide="camera" class="w-7 h-7 text-slate-400 mb-1.5"></i>
+                                <p class="text-xs text-slate-600"><span class="font-semibold text-emerald-600">Upload item photo</span> or drag & drop</p>
+                                <p class="text-[11px] text-slate-400 mt-0.5">PNG, JPG up to 5MB</p>
+                            </div>
+                            <img id="preview-img-found" class="hidden absolute inset-0 w-full h-full object-contain bg-slate-900/5 p-2 rounded-2xl" />
+                            <input type="file" name="image" accept="image/*" class="hidden" onchange="previewImage(this, 'preview-img-found', 'preview-box-found')">
+                        </label>
+                    </div>
+
+                    <div class="pt-2 flex items-center justify-end space-x-3">
+                        <button type="button" onclick="switchTab('explore')" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all">Cancel</button>
+                        <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm flex items-center space-x-2 transition-all">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            <span>Log Found Item</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 4. CLAIMANT PORTAL (TRACK MY CLAIM & OTP) -->
+        <section id="view-track" class="tab-view hidden fade-in max-w-2xl mx-auto">
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 card-shadow">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="w-11 h-11 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center">
+                        <i data-lucide="key-round" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Track Ownership Claim & Handover OTP</h2>
+                        <p class="text-xs text-slate-500">Enter your Claim ID (e.g. C001) to check verification status and retrieve your pickup token.</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-3 mt-6">
+                    <input type="text" id="track-claim-input" placeholder="Enter Claim ID (e.g. C001)..." 
+                        class="flex-1 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium uppercase focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-600">
+                    <button onclick="trackClaim()" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold rounded-xl transition-all flex items-center space-x-2">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                        <span>Check Status</span>
+                    </button>
+                </div>
+
+                <!-- Dynamic Claim Status Card -->
+                <div id="track-result-box" class="mt-6 hidden"></div>
+            </div>
+        </section>
+
+        <!-- 5. ADMIN & GUARD HANDOVER DESK -->
+        <section id="view-admin" class="tab-view hidden fade-in space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- LEFT: Physical Handover OTP Validator (5 cols) -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-6 card-shadow sticky top-24">
+                        <div class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold mb-3">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-blue-600"></i>
+                            <span>Reception Guard Terminal</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Verify Student Handover OTP</h3>
+                        <p class="text-xs text-slate-500 mt-1">Enter the 6-digit OTP token (`TB-XXXXXX`) shown on the student's phone to unlock the storage locker location and complete recovery.</p>
+
+                        <div class="mt-5 space-y-3">
+                            <input type="text" id="guard-otp-input" placeholder="e.g. TB-482910" 
+                                class="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-base font-mono font-bold tracking-wider uppercase text-center focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600">
+                            <button onclick="executeHandoverOtp()" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm rounded-xl shadow-sm transition-all flex items-center justify-center space-x-2">
+                                <i data-lucide="unlock" class="w-4 h-4"></i>
+                                <span>Validate Token & Release Item</span>
+                            </button>
+                        </div>
+
+                        <!-- Handover Result Box -->
+                        <div id="guard-otp-result" class="mt-5 hidden"></div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Pending Claims Approval Queue (7 cols) -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-6 card-shadow">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">Submitted Ownership Claims Queue</h3>
+                                <p class="text-xs text-slate-500">Verify proof descriptions before generating a student's handover OTP.</p>
+                            </div>
+                            <button onclick="loadAdminClaims()" class="p-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600" title="Refresh Claims">
+                                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <div id="admin-claims-list" class="space-y-4">
+                            <!-- Dynamically populated -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= MODAL: SMART MATCHES & CLAIM SUBMISSION ================= -->
+    <div id="item-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-slate-200 shadow-2xl fade-in">
+            <!-- Modal Header -->
+            <div class="p-6 border-b border-slate-100 flex items-start justify-between sticky top-0 bg-white/95 backdrop-blur-md z-10">
+                <div>
+                    <div id="modal-badges" class="flex items-center space-x-2 mb-1.5"></div>
+                    <h3 id="modal-title" class="text-xl font-bold text-slate-900"></h3>
+                </div>
+                <button onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 space-y-6">
+                <!-- Item Metadata -->
+                <div id="modal-details" class="grid grid-cols-2 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200/60 text-xs"></div>
+
+                <!-- Smart Matches Section (Powered by C++ MatchingEngine) -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center space-x-2">
+                            <i data-lucide="cpu" class="w-4 h-4 text-purple-600"></i>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">C++ Automated Semantic & Fuzzy Matches</h4>
+                        </div>
+                        <span class="text-[11px] text-slate-400">Levenshtein + Synonym Clustering</span>
+                    </div>
+                    <div id="modal-matches" class="space-y-2.5"></div>
+                </div>
+
+                <!-- Claim Submission Form (Only for FOUND items that are ACTIVE) -->
+                <div id="modal-claim-section" class="border-t border-slate-200 pt-6">
+                    <h4 class="text-sm font-bold text-slate-900 mb-1">Does this belong to you? Submit an Ownership Claim</h4>
+                    <p class="text-xs text-slate-500 mb-4">Provide specific proof (e.g., lock-screen wallpaper, serial number, contents inside) to get verified by the admin desk.</p>
+                    
+                    <form id="form-claim" onsubmit="submitClaim(event)" class="space-y-4">
+                        <input type="hidden" id="claim-item-id" name="itemId">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <input type="text" name="claimantName" required placeholder="Your Full Name *" class="px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:outline-none focus:border-blue-500">
+                            <input type="text" name="claimantId" required placeholder="DTU Roll No (2K24/...) *" class="px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:outline-none focus:border-blue-500">
+                            <input type="text" name="contact" required placeholder="Phone / Email *" class="px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:outline-none focus:border-blue-500">
+                        </div>
+                        <textarea name="proof" rows="2" required placeholder="Detailed Proof of Ownership (e.g. 'Has a GitHub sticker on the back and a small dent near the charging port') *" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:outline-none focus:border-blue-500"></textarea>
+                        <button type="submit" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs rounded-xl shadow-sm transition-all">
+                            Submit Claim for Admin Verification
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST NOTIFICATION ================= -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center space-x-3 text-sm fade-in">
+        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="toast-msg">Action completed!</span>
+    </div>
+
+    <!-- ================= APPLICATION JAVASCRIPT ================= -->
+    <script>
+        let allItems = [];
+        let activeCategory = 'ALL';
+        let activeType = 'ALL';
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            document.getElementById('lost-date-input').valueAsDate = new Date();
+            fetchItems();
+        });
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 4500);
+        }
+
+        // Tab Navigation Switcher
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+                btn.classList.add('text-slate-600');
+            });
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+                activeBtn.classList.remove('text-slate-600');
+            }
+
+            if (tabId === 'explore') fetchItems();
+            if (tabId === 'admin') loadAdminClaims();
+            lucide.createIcons();
+        }
+
+        // Instant Image Preview
+        function previewImage(input, imgId, boxId) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.getElementById(imgId);
+                    img.src = e.target.result;
+                    img.classList.remove('hidden');
+                    document.getElementById(boxId).classList.add('opacity-10');
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Fetch All Items from FastAPI -> C++ Engine
+        async function fetchItems() {
+            try {
+                const res = await fetch('/api/items');
+                const json = await res.json();
+                allItems = (json.data || []).reverse(); // Newest first
+                updateCounters();
+                renderItems();
+            } catch (e) {
+                console.error("Failed to fetch items:", e);
+            }
+        }
+
+        function updateCounters() {
+            const lost = allItems.filter(i => i.type === 'LOST' && i.status === 'Active').length;
+            const found = allItems.filter(i => i.type === 'FOUND' && i.status === 'Active').length;
+            const rec = allItems.filter(i => i.status === 'Recovered').length;
+            document.getElementById('stat-lost').textContent = lost;
+            document.getElementById('stat-found').textContent = found;
+            document.getElementById('stat-recovered').textContent = rec;
+        }
+
+        function setCategoryFilter(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = "cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition-all";
+                } else {
+                    btn.className = "cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all";
+                }
+            });
+            renderItems();
+        }
+
+        function setTypeFilter(type) {
+            activeType = type;
+            document.querySelectorAll('.type-pill').forEach(btn => {
+                if (btn.dataset.type === type) {
+                    btn.className = "type-pill px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition-all";
+                } else {
+                    btn.className = "type-pill px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all";
+                }
+            });
+            renderItems();
+        }
+
+        // Render Interactive Cards Grid
+        function renderItems() {
+            const grid = document.getElementById('items-grid');
+            const empty = document.getElementById('empty-state');
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+
+            const filtered = allItems.filter(item => {
+                if (activeType !== 'ALL' && item.type !== activeType) return false;
+                if (activeCategory !== 'ALL' && item.category !== activeCategory) return false;
+                if (query) {
+                    const hay = `${item.id} ${item.name} ${item.color} ${item.location} ${item.description} ${item.category}`.toLowerCase();
+                    if (!hay.includes(query)) return false;
+                }
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => {
+                const isLost = item.type === 'LOST';
+                const badgeClass = isLost 
+                    ? 'bg-amber-100 text-amber-800 border-amber-200' 
+                    : 'bg-emerald-100 text-emerald-800 border-emerald-200';
+                const statusBadge = item.status === 'Recovered'
+                    ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-100 text-blue-700">RECOVERED</span>'
+                    : `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-600">${item.status}</span>`;
+
+                const imgHtml = item.imagePath 
+                    ? `<img src="${item.imagePath}" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300" alt="${item.name}">`
+                    : `<div class="w-full h-44 bg-gradient-to-br from-slate-100 to-slate-200/60 flex flex-col items-center justify-center text-slate-400">
+                           <i data-lucide="${isLost ? 'search' : 'package-check'}" class="w-8 h-8 mb-1 stroke-[1.5]"></i>
+                           <span class="text-[11px] font-medium text-slate-400">${item.category}</span>
+                       </div>`;
+
+                return `
+                <div onclick="openItemModal('${item.id}')" class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden card-shadow card-hover cursor-pointer flex flex-col justify-between group">
+                    <div>
+                        <div class="relative overflow-hidden border-b border-slate-100">
+                            ${imgHtml}
+                            <div class="absolute top-3 left-3 flex items-center space-x-1.5">
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border shadow-2xs ${badgeClass}">${item.type}</span>
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/90 backdrop-blur-xs text-slate-700 shadow-2xs">${item.id}</span>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between text-[11px] text-slate-400 font-medium mb-1">
+                                <span>${item.category} • ${item.color}</span>
+                                ${statusBadge}
+                            </div>
+                            <h3 class="font-bold text-base text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1">${item.name}</h3>
+                            <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">${item.description || 'No additional description provided.'}</p>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3.5 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+                        <div class="flex items-center space-x-1.5 truncate">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                            <span class="truncate font-medium">${item.location}</span>
+                        </div>
+                        <span class="text-blue-600 font-semibold shrink-0 ml-2 flex items-center">
+                            Details <i data-lucide="chevron-right" class="w-3.5 h-3.5 ml-0.5"></i>
+                        </span>
+                    </div>
+                </div>`;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Submit Lost or Found Item (Multipart Form-Data)
+        async function submitReport(e, type) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+            const endpoint = type === 'LOST' ? '/api/report-lost' : '/api/report-found';
+
+            try {
+                const res = await fetch(endpoint, { method: 'POST', body: formData });
+                const data = await res.json();
+                if (res.ok && data.status === 'success') {
+                    showToast(`${type} Item Logged! Assigned ID: ${data.id}`);
+                    form.reset();
+                    switchTab('explore');
+                } else {
+                    alert("Error: " + (data.detail || data.message));
+                }
+            } catch (err) {
+                alert("Request failed: " + err.message);
+            }
+        }
+
+        // Open Item Modal & Trigger C++ Smart Matching
+        async function openItemModal(itemId) {
+            const item = allItems.find(i => i.id === itemId);
+            if (!item) return;
+
+            const isLost = item.type === 'LOST';
+            document.getElementById('modal-badges').innerHTML = `
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${isLost ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${item.type}</span>
+                <span class="text-xs font-semibold text-slate-400">#${item.id}</span>
+                <span class="text-xs font-medium text-slate-500">• ${item.category}</span>
+            `;
+            document.getElementById('modal-title').textContent = item.name;
+
+            document.getElementById('modal-details').innerHTML = `
+                <div><span class="text-slate-400 block">Color</span><span class="font-semibold text-slate-800">${item.color}</span></div>
+                <div><span class="text-slate-400 block">Campus Location</span><span class="font-semibold text-slate-800">${item.location}</span></div>
+                <div><span class="text-slate-400 block">Reported Date</span><span class="font-semibold text-slate-800">${item.reportDate}</span></div>
+                <div><span class="text-slate-400 block">Reported By</span><span class="font-semibold text-slate-800">${item.reporterId}</span></div>
+                <div><span class="text-slate-400 block">Current Status</span><span class="font-semibold text-blue-600">${item.status}</span></div>
+                <div class="col-span-2 sm:col-span-3 pt-2 border-t border-slate-200/60">
+                    <span class="text-slate-400 block">Description</span>
+                    <span class="text-slate-700 font-medium">${item.description}</span>
+                </div>
+            `;
+
+            // Show claim box only if FOUND and Active
+            const claimSec = document.getElementById('modal-claim-section');
+            if (item.type === 'FOUND' && item.status === 'Active') {
+                claimSec.classList.remove('hidden');
+                document.getElementById('claim-item-id').value = item.id;
+            } else {
+                claimSec.classList.add('hidden');
+            }
+
+            // Fetch Smart Matches from C++ Engine
+            const matchesBox = document.getElementById('modal-matches');
+            matchesBox.innerHTML = `<div class="text-xs text-slate-400 py-3">Running C++ Levenshtein & Synonym Engine...</div>`;
+            document.getElementById('item-modal').classList.remove('hidden');
+
+            try {
+                const res = await fetch(`/api/matches/${item.id}`);
+                const json = await res.json();
+                const matches = json.data || [];
+                if (matches.length === 0) {
+                    matchesBox.innerHTML = `<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/60 text-xs text-slate-500">No high-confidence opposing matches detected yet.</div>`;
+                } else {
+                    matchesBox.innerHTML = matches.map(m => `
+                        <div class="p-3.5 rounded-xl bg-purple-50/60 border border-purple-200/80 flex items-center justify-between">
+                            <div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs font-bold text-purple-900">${m.id}: ${m.name}</span>
+                                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-purple-200/80 text-purple-900">${m.score}% Match Confidence</span>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-0.5">Location: ${m.location} • Color: ${m.color}</p>
+                            </div>
+                            <button onclick="openItemModal('${m.id}')" class="px-3 py-1.5 rounded-lg bg-white border border-purple-200 text-purple-700 text-xs font-semibold hover:bg-purple-100">Inspect</button>
+                        </div>
+                    `).join('');
+                }
+            } catch (e) {
+                matchesBox.innerHTML = `<div class="text-xs text-red-500">Could not load matches.</div>`;
+            }
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            document.getElementById('item-modal').classList.add('hidden');
+        }
+
+        // Submit Claim
+        async function submitClaim(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+
+            try {
+                const res = await fetch('/api/claim', { method: 'POST', body: formData });
+                const data = await res.json();
+                if (res.ok && data.status === 'success') {
+                    closeModal();
+                    form.reset();
+                    showToast(`Claim Submitted! Your Claim ID is ${data.claimId}`);
+                    document.getElementById('track-claim-input').value = data.claimId;
+                    switchTab('track');
+                    trackClaim();
+                } else {
+                    alert("Error: " + (data.detail || data.message));
+                }
+            } catch (err) {
+                alert("Failed to submit claim.");
+            }
+        }
+
+        // Track My Claim & Display Celebratory OTP Card
+        async function trackClaim() {
+            const claimId = document.getElementById('track-claim-input').value.trim().toUpperCase();
+            if (!claimId) return;
+            const box = document.getElementById('track-result-box');
+            box.classList.remove('hidden');
+
+            try {
+                const res = await fetch(`/api/claims/track/${claimId}`);
+                const data = await res.json();
+                if (!res.ok || data.status === 'error') {
+                    box.innerHTML = `<div class="p-4 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium">No claim found matching ID "${claimId}". Please check your ID.</div>`;
+                    return;
+                }
+                const c = data.claim;
+                if (c.status === 'Verified') {
+                    box.innerHTML = `
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-emerald-50 via-teal-50/60 to-white border-2 border-emerald-300 shadow-sm text-center space-y-3">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-200/80 text-emerald-900 uppercase">Ownership Verified!</span>
+                        <h3 class="text-lg font-bold text-slate-900">Your Personal Handover OTP</h3>
+                        <div class="py-3 px-6 bg-white rounded-xl border border-emerald-200 inline-block font-mono text-2xl font-extrabold tracking-widest text-emerald-700 shadow-2xs">
+                            ${c.handoverToken}
+                        </div>
+                        <p class="text-xs text-slate-600 max-w-md mx-auto">Show this 6-digit OTP code to the Guard at the custody desk to collect Item <strong>#${c.itemId}</strong>.</p>
+                    </div>`;
+                } else if (c.status === 'Completed') {
+                    box.innerHTML = `
+                    <div class="p-5 rounded-2xl bg-blue-50 border border-blue-200 text-center">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-200 text-blue-900">HANDOVER COMPLETED</span>
+                        <p class="text-sm font-semibold text-slate-800 mt-2">Item #${c.itemId} has been physically handed over to ${c.claimantName}.</p>
+                    </div>`;
+                } else {
+                    box.innerHTML = `
+                    <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-200 flex items-center justify-between">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-200/80 text-amber-900 uppercase">${c.status} Review</span>
+                            <h4 class="text-sm font-bold text-slate-900 mt-1.5">Claim #${c.id} for Item #${c.itemId}</h4>
+                            <p class="text-xs text-slate-600 mt-0.5">Submitted by ${c.claimantName} (${c.claimantId}) — Waiting for Admin verification.</p>
+                        </div>
+                    </div>`;
+                }
+            } catch (e) {
+                box.innerHTML = `<div class="text-xs text-red-500">Error fetching claim status.</div>`;
+            }
+        }
+
+        // Load Admin Claims Queue
+        async function loadAdminClaims() {
+            const list = document.getElementById('admin-claims-list');
+            try {
+                const res = await fetch('/api/claims');
+                const json = await res.json();
+                const claims = (json.data || []).reverse();
+                if (claims.length === 0) {
+                    list.innerHTML = `<div class="text-xs text-slate-400 text-center py-8">No ownership claims submitted yet.</div>`;
+                    return;
+                }
+                list.innerHTML = claims.map(c => `
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs font-bold text-slate-900">${c.id} → Item #${c.itemId}</span>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${c.status === 'Pending' ? 'bg-amber-100 text-amber-800' : c.status === 'Verified' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'}">${c.status}</span>
+                            </div>
+                            <p class="text-xs text-slate-700 font-medium">Claimant: ${c.claimantName} (${c.claimantId}) • ${c.contact}</p>
+                            <p class="text-xs text-slate-500 italic">"${c.proof}"</p>
+                            ${c.handoverToken ? `<p class="text-[11px] font-mono font-bold text-emerald-700">Assigned OTP: ${c.handoverToken}</p>` : ''}
+                        </div>
+                        <div class="shrink-0">
+                            ${c.status === 'Pending' ? `
+                                <button onclick="approveClaim('${c.id}')" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl shadow-2xs transition-all">
+                                    Approve & Generate OTP
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            } catch (e) {
+                list.innerHTML = `<div class="text-xs text-red-500">Failed to load claims.</div>`;
+            }
+        }
+
+        async function approveClaim(claimId) {
+            const res = await fetch('/api/admin/verify-claim', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ claimId })
+            });
+            const data = await res.json();
+            if (res.ok && data.status === 'success') {
+                showToast(`Verified! Generated OTP: ${data.otp}`);
+                loadAdminClaims();
+            } else {
+                alert(data.detail || data.message);
+            }
+        }
+
+        // Guard OTP Validation & Storage Location Reveal
+        async function executeHandoverOtp() {
+            const otp = document.getElementById('guard-otp-input').value.trim().toUpperCase();
+            if (!otp) return;
+            const resBox = document.getElementById('guard-otp-result');
+            resBox.classList.remove('hidden');
+
+            const res = await fetch('/api/admin/handover', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ otp })
+            });
+            const data = await res.json();
+
+            if (res.ok && data.status === 'success') {
+                resBox.innerHTML = `
+                <div class="p-4 rounded-xl bg-emerald-50 border-2 border-emerald-400 space-y-2">
+                    <div class="flex items-center space-x-2 text-emerald-800 font-bold text-xs uppercase">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>OTP Validated — Handover Complete!</span>
+                    </div>
+                    <p class="text-xs text-slate-700">Item: <strong>#${data.itemId} (${data.itemName})</strong></p>
+                    <p class="text-xs text-slate-700">Release To: <strong>${data.claimantName} (${data.claimantId})</strong></p>
+                    <div class="p-3 bg-white rounded-lg border border-emerald-200 mt-2">
+                        <span class="text-[10px] font-bold uppercase text-slate-400 block">Retrieve Item From Storage Location:</span>
+                        <span class="text-base font-extrabold text-slate-900">${data.storageLocation || 'Main Guard Desk'}</span>
+                    </div>
+                </div>`;
+                loadAdminClaims();
+                fetchItems();
+                lucide.createIcons();
+            } else {
+                resBox.innerHTML = `<div class="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-semibold">${data.detail || data.message || 'Invalid or expired OTP token.'}</div>`;
+            }
+        }
+    </script>
+</body>
+</html>

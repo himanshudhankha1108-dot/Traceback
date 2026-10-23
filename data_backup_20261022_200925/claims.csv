@@ -1,0 +1,3 @@
+id,itemId,claimantName,claimantContact,proofDescription,claimDate,status,claimantId,proofImagePath,handoverToken
+C001,F001,Himanshu,12345678XX,Has scratch on one of the earbuds with a sticker on the bottom,2026-10-18,Completed,25/CS/161,/uploads/54e6de58_-473Wx593H-4943940640-multi-MODEL.jpg.avif,TB-797414
+C002,F002,hf,jdkdj,dd,2026-10-18,Rejected,jd,,

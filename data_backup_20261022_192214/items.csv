@@ -1,0 +1,5 @@
+type,id,name,category,color,description,location,reportDate,status,extraField,reporterId,imagePath
+FOUND,F001,Earbuds,Electronics,blue,Found on the bench of OAT ,oat,2026-10-18,Recovered,academic block guard desk,25/CS/161,
+LOST,L001,airpods,Electronics,BLUE,Lost near OAT it has dent mark on the bottom and a scratch on one of the earpods,OAT,2026-10-18,Recovered,2026-10-21,25/xy/154,/uploads/ea40987f_-473Wx593H-4943940640-multi-MODEL.jpg.avif
+LOST,L002,Umbrella,Other,Black,It is generally bigger than usual umbrellas black in colour and golden black handle.,Academic block 4,2026-10-18,Recovered,2026-10-17,25/CS/161,/uploads/3a0a1990_Unknown-2.jpg
+FOUND,F002,Umbrella,Other,white green colour,white umbrella foun don bench of OAT,OAT,2026-10-18,Recovered,Amul lane shop,2024/CO/131,/uploads/62beb60f_Unknown.jpg

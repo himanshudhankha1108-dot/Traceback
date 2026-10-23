@@ -21,8 +21,8 @@ private:
     std::string location_;
     std::string reportDate_;
     std::string status_;
-    std::string reporterId_;  // User ID / Roll Number (for Web/Auth)
-    std::string imagePath_;   // Path to uploaded photo (Optional)
+    std::string reporterId_;  
+    std::string imagePath_;   
 
 protected:
     Item(std::string id,
@@ -80,7 +80,7 @@ public:
     virtual void displayTypeSpecificInfo() const = 0;
 
     virtual void display() const {
-        std::cout << "--------------------------------------------------------------\n";
+        
         std::cout << "  ID          : " << id_          << '\n';
         std::cout << "  Type        : " << getType()    << '\n';
         std::cout << "  Status      : " << status_      << '\n';

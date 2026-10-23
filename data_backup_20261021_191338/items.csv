@@ -1,0 +1,5 @@
+type,id,name,category,color,description,location,reportDate,status,extraField,reporterId,imagePath
+LOST,L010,Umbrella,Bottles & Accessories,Black,Black coloured and its normally bigger than general umbrellas and is having golden coloured handle but not full golden and round handle to hold,Academic Block ,2026-10-17,Recovered,2026-10-17,25/CS/161,/uploads/7495d6bd_Unknown-2.jpg
+FOUND,F003,ummbbrella,Keys & Other,black,ummbrella. black colour silver handle and having a dent,in academic block,2026-10-17,Recovered,Main Reception Desk,25/cs/1612,
+LOST,L011,airbuds,Electronics,blue,I lost my earpods near OAT which are blue in colour and of brand BOAT  and it also has a scratch on the bottom of left earpods ,OAT,2026-10-18,Active,2026-10-21,2025/XY/141,/uploads/f96b94ea_-473Wx593H-4943940640-multi-MODEL.jpg.avif
+FOUND,F004,Boat airbuds,Electronics,Blue,blue airbuds found near OAT on one of the benches  .,OAT,2026-10-18,Recovered,Academic block 4 near guards ,25/KH/090,

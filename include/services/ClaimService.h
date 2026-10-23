@@ -4,7 +4,6 @@
 #include <vector>
 #include <sstream>
 #include <iomanip>
-
 #include "include/models/Claim.h"
 #include "include/utils/Utils.h"
 
@@ -138,7 +137,7 @@ public:
 
     size_t totalClaims() const { return claims_.size(); }
 
-    // ---- Persistence support (Milestone 6) ----
+    
     void addClaim(Claim c) {
         claims_.push_back(std::move(c));
     }

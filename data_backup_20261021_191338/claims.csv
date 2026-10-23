@@ -1,0 +1,5 @@
+id,itemId,claimantName,claimantContact,proofDescription,claimDate,status,claimantId,proofImagePath,handoverToken
+C001,F002,Himanshu,him,It has dent on boyd,2025-10-17,Completed,2025/CS/162,,TB-116807
+C002,F003,himanshu,123456789,bigger than general umbrellas and is of KK company and black coloure,2026-10-18,Completed,25/cs/161,,TB-116807
+C003,F004,Himanshu,1234556789,Has dent on bottom of it and is of blue colour ,2026-10-18,Completed,25/xy/12,,TB-953822
+C004,F004,Aman,9876543210,second claimant bill,2026-10-17,Rejected,25/ec/999,,

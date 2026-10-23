@@ -1,26 +1,4 @@
 #pragma once
-
-// ============================================================
-//  FileManager — CSV Persistence for TraceBack (Milestone 6)
-//
-//  OOP CONCEPTS:
-//  1. SEPARATION OF CONCERNS — Persistence logic is separate
-//     from business logic. The system classes don't know about files.
-//  2. STATIC METHODS — FileManager has no state of its own.
-//     It just provides file read/write operations.
-//  3. ENCAPSULATION — CSV parsing details are hidden inside
-//     private helper methods.
-//
-//  FILES MANAGED:
-//    data/items.csv         — All lost and found items
-//    data/claims.csv        — All ownership claims
-//    data/notifications.csv — All match notifications
-//    data/counters.csv      — ID counters (so IDs don't repeat)
-//
-//  Each save writes a complete fresh file (overwrite strategy).
-//  Each load reads the file and pushes data into the system.
-// ============================================================
-
 #include <string>
 #include <vector>
 #include <fstream>
@@ -30,7 +8,7 @@
 #include <memory>
 #include <sys/stat.h>   // for mkdir on macOS
 
-// We need the model headers to create objects
+
 #include "include/models/Item.h"
 #include "include/models/LostItem.h"
 #include "include/models/FoundItem.h"
@@ -40,23 +18,14 @@
 #include "include/services/NotificationServices.h"
 #include "include/services/ClaimService.h"
 
-// ============================================================
-//  FORWARD DECLARATIONS
-//  These classes are defined in main2.cpp. FileManager needs
-//  to call their persistence methods. We declare them here
-//  so the compiler knows they exist.
-// ============================================================
+
 class TraceBackSystem;
 class NotificationService;
 class ClaimService;
 
 class FileManager {
-    // ---- DATA DIRECTORY PATH ----
+    
     static const std::string DATA_DIR;
-
-    // ========================================================
-    //  CSV HELPER: Escape a field for safe CSV storage
-    // ========================================================
     static std::string escapeCSV(const std::string& field) {
         bool needsQuoting = false;
         for (char c : field) {
@@ -67,6 +36,9 @@ class FileManager {
         }
         if (!needsQuoting) return field;
 
+
+        
+
         std::string result = "\"";
         for (char c : field) {
             if (c == '"') result += "\"\"";
@@ -76,9 +48,7 @@ class FileManager {
         return result;
     }
 
-    // ========================================================
-    //  CSV HELPER: Parse one CSV line into fields
-    // ========================================================
+    
     static std::vector<std::string> parseCSVLine(const std::string& line) {
         std::vector<std::string> fields;
         std::string current;
@@ -113,9 +83,7 @@ class FileManager {
         return fields;
     }
 
-    // ========================================================
-    //  HELPER: Make sure the data/ directory exists
-    // ========================================================
+    
     static void ensureDataDir() {
         struct stat st;
         if (stat(DATA_DIR.c_str(), &st) != 0) {
@@ -123,9 +91,9 @@ class FileManager {
         }
     }
 
-    // ========================================================
+    
     //  HELPER: Safe string to int conversion
-    // ========================================================
+   
     static int safeStoi(const std::string& s, int defaultVal = 0) {
         try { return std::stoi(s); }
         catch (...) { return defaultVal; }
@@ -170,7 +138,7 @@ public:
     }
 };
 
-// Static member initialization
+
 const std::string FileManager::DATA_DIR = "data";
 
 void FileManager::saveItems(const TraceBackSystem& system) {
@@ -209,13 +177,13 @@ void FileManager::saveItems(const TraceBackSystem& system) {
     }
 }
 
-// ---- LOAD ITEMS ----
+
 void FileManager::loadItems(TraceBackSystem& system) {
     ifstream file(DATA_DIR + "/items.csv");
     if (!file.is_open()) return;
 
     string line;
-    getline(file, line);  // Skip header
+    getline(file, line);  
 
     int loaded = 0;
     while (getline(file, line)) {
@@ -263,8 +231,6 @@ void FileManager::loadItems(TraceBackSystem& system) {
         cout << "  [LOAD] " << loaded << " item(s) loaded from data/items.csv\n";
 }
 
-// ---- SAVE CLAIMS ----
-// ---- SAVE CLAIMS ----
 void FileManager::saveClaims(const ClaimService& claimService) {
     ofstream file(DATA_DIR + "/claims.csv");
     if (!file.is_open()) return;
@@ -285,8 +251,7 @@ void FileManager::saveClaims(const ClaimService& claimService) {
     }
 }
 
-// ---- LOAD CLAIMS ----
-// ---- LOAD CLAIMS ----
+
 void FileManager::loadClaims(ClaimService& claimService) {
     ifstream file(DATA_DIR + "/claims.csv");
     if (!file.is_open()) return;
@@ -319,7 +284,6 @@ void FileManager::loadClaims(ClaimService& claimService) {
         cout << "  [LOAD] " << loaded << " claim(s) loaded from data/claims.csv\n";
 }
 
-// ---- SAVE NOTIFICATIONS ----
 void FileManager::saveNotifications(const NotificationService& notifService) {
     ofstream file(DATA_DIR + "/notifications.csv");
     if (!file.is_open()) return;
@@ -344,7 +308,7 @@ void FileManager::saveNotifications(const NotificationService& notifService) {
     }
 }
 
-// ---- LOAD NOTIFICATIONS ----
+
 void FileManager::loadNotifications(NotificationService& notifService) {
     ifstream file(DATA_DIR + "/notifications.csv");
     if (file.is_open()) {
@@ -387,7 +351,7 @@ void FileManager::loadNotifications(NotificationService& notifService) {
     }
 }
 
-// ---- SAVE COUNTERS ----
+
 void FileManager::saveCounters(const TraceBackSystem& system,
                                 const NotificationService& notifService,
                                 const ClaimService& claimService) {
@@ -401,7 +365,7 @@ void FileManager::saveCounters(const TraceBackSystem& system,
          << claimService.getCounter() << "\n";
 }
 
-// ---- LOAD COUNTERS ----
+
 void FileManager::loadCounters(TraceBackSystem& system,
                                 NotificationService& notifService,
                                 ClaimService& claimService) {

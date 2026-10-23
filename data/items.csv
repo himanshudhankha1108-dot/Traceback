@@ -1,3 +1,4 @@
 type,id,name,category,color,description,location,reportDate,status,extraField,reporterId,imagePath
-FOUND,F001,Earbuds,Electronics,blue,Found on the bench of OAT ,oat,2026-10-18,Recovered,academic block guard desk,25/CS/161,
-LOST,L001,airpods,Electronics,BLUE,Lost near OAT it has dent mark on the bottom and a scratch on one of the earpods,OAT,2026-10-18,Recovered,2026-10-21,25/xy/154,/uploads/ea40987f_-473Wx593H-4943940640-multi-MODEL.jpg.avif
+LOST,L001,Umbrella ,Other,Black ,Umbrella of black colour brand KK and has a golden brown colour and is bigger than general umbrellas,Academic block,2026-10-18,Recovered,2026-10-17,25/CS/161,/uploads/674894ff_e9c7b9f9-2d89-4a3e-95bb-170c1f5bd5e1_951352_1.png.avif
+FOUND,F001,Umbreeela,Other,Black,balck umbrela found near OAT stairs,OAT stairs,2026-10-18,Recovered,Pragya bhawan Guards,25/CS/000,/uploads/2c12fcfc_Unknown-2.jpg
+LOST,L002,Earbuds,Electronics,Blue,I lost my blue coloured earbuds of Boat brand near OAT. It has a sticker on the case as well as one of the earbud has a black  scratch on bottom of it ,OAT,2026-10-18,Active,2026-10-18,25/CS/161,/uploads/ef31749f_-473Wx593H-4943940640-multi-MODEL.jpg.avif

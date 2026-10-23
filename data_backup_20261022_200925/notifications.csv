@@ -1,0 +1,3 @@
+id,message,queryItemId,matchedItemId,score,isRead
+N001,Possible match! Item F001 may match L001 (score: 44/100),F001,L001,44,0
+N002,STRONG match! Item F002 may match L002 (score: 64/100),F002,L002,64,0

@@ -30,9 +30,7 @@ struct MatchResult {
 };
 
 
-// ============================================================
-//  SECTION 4 — MATCHING STRATEGY (abstract)
-// ============================================================
+
 class MatchingStrategy {
 public:
     virtual ~MatchingStrategy() = default;
@@ -41,16 +39,6 @@ public:
 };
 
 
-// ============================================================
-//  SECTION 5 — WEIGHTED MATCHING STRATEGY
-// ============================================================
-// ============================================================
-//  SECTION 5 — SMART WEIGHTED MATCHING STRATEGY
-//  Features:
-//  1. Levenshtein Distance for typo tolerance
-//  2. Campus Domain Synonym Clustering for semantic matching
-//  3. Soft-token alignment scoring instead of binary matching
-// ============================================================
 class WeightedMatchingStrategy : public MatchingStrategy {
 public:
     static constexpr int HIGH_CONFIDENCE_THRESHOLD = 60;
@@ -63,7 +51,7 @@ private:
                   [](unsigned char c){ return tolower(c); });
         return r;
     }
-
+    //Tokenization
     static vector<string> splitWords(const string& s) {
         vector<string> words;
         string cur;
@@ -96,7 +84,6 @@ private:
         return out;
     }
 
-    // ---- 1. LEVENSHTEIN DISTANCE (Fuzzy Matching) ----
     static int levenshteinDistance(const string& s1, const string& s2) {
         size_t m = s1.size();
         size_t n = s2.size();
@@ -108,16 +95,15 @@ private:
         for (size_t i = 1; i <= m; i++) {
             for (size_t j = 1; j <= n; j++) {
                 int cost = (tolower(s1[i - 1]) == tolower(s2[j - 1])) ? 0 : 1;
-                dp[i][j] = min({ dp[i - 1][j] + 1,       // deletion
-                                 dp[i][j - 1] + 1,       // insertion
-                                 dp[i - 1][j - 1] + cost // substitution
+                dp[i][j] = min({ dp[i - 1][j] + 1,       
+                                 dp[i][j - 1] + 1,       
+                                 dp[i - 1][j - 1] + cost 
                                });
             }
         }
         return dp[m][n];
     }
 
-    // Returns similarity between 0.0 and 1.0 based on edit distance
     static double stringFuzzySimilarity(const string& s1, const string& s2) {
         if (s1 == s2) return 1.0;
         size_t maxLen = max(s1.size(), s2.size());
@@ -126,7 +112,6 @@ private:
         return max(0.0, 1.0 - static_cast<double>(dist) / maxLen);
     }
 
-    // ---- 2. SYNONYM CLUSTERING (Semantic Awareness) ----
     static bool areSynonyms(const string& w1, const string& w2) {
         if (w1 == w2) return true;
 
@@ -155,8 +140,7 @@ private:
         return false;
     }
 
-    // ---- 3. SEMANTIC TOKEN SIMILARITY ----
-    // Matches each token in list A against the best match in list B
+
     static double semanticOverlap(const string& textA, const string& textB) {
         auto wa = filterStops(splitWords(textA));
         auto wb = filterStops(splitWords(textB));
@@ -173,7 +157,7 @@ private:
                     bestTokenMatch = max(bestTokenMatch, 0.90); // 90% semantic synonym confidence
                 } else {
                     double fuzzy = stringFuzzySimilarity(tokenA, tokenB);
-                    if (fuzzy >= 0.70) { // Typo threshold
+                    if (fuzzy >= 0.70) { 
                         bestTokenMatch = max(bestTokenMatch, fuzzy * 0.85);
                     }
                 }
@@ -199,7 +183,7 @@ public:
         result.candidateId = candidate.getId();
         result.score       = 0;
 
-        // 1. Category Matching (Exact or Substring)
+      
         if (toLower(query.getCategory()) == toLower(candidate.getCategory())) {
             result.score += 25;
             result.reasons.push_back("Category match: " + candidate.getCategory() + " (+25)");
@@ -208,10 +192,10 @@ public:
             result.reasons.push_back("Category related: " + candidate.getCategory() + " (+20)");
         }
 
-        // 2. Intelligent Name Similarity (Fuzzy + Synonyms)
+        
         {
             double sim = semanticOverlap(query.getName(), candidate.getName());
-            int pts = static_cast<int>(sim * 30); // Max 30 points
+            int pts = static_cast<int>(sim * 30); 
             if (pts > 0) {
                 result.score += pts;
                 result.reasons.push_back("Name & Semantic similarity: " + to_string((int)(sim * 100)) +
@@ -219,7 +203,7 @@ public:
             }
         }
 
-        // 3. Color Match (Fuzzy match for subtle variations e.g. "dark blue" vs "blue")
+        
         if (toLower(query.getColor()) == toLower(candidate.getColor())) {
             result.score += 15;
             result.reasons.push_back("Color match: " + candidate.getColor() + " (+15)");
@@ -232,7 +216,7 @@ public:
             }
         }
 
-        // 4. Description Semantic Overlap
+        
         {
             double sim = semanticOverlap(query.getDescription(), candidate.getDescription());
             int pts = static_cast<int>(sim * 15);
@@ -243,7 +227,7 @@ public:
             }
         }
 
-        // 5. Location Overlap
+        // Location Overlap
         {
             double sim = semanticOverlap(query.getLocation(), candidate.getLocation());
             int pts = static_cast<int>(sim * 10);
@@ -254,7 +238,7 @@ public:
             }
         }
 
-        // 6. Date Proximity
+        // Date Proximity
         {
             string qDate = query.getReportDate();
             string cDate = candidate.getReportDate();
@@ -283,9 +267,6 @@ public:
 };
 
 
-// ============================================================
-//  SECTION 6 — MATCHING ENGINE
-// ============================================================
 class MatchingEngine {
     const MatchingStrategy* strategy_;
 public:
